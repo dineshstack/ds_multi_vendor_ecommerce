@@ -1,0 +1,32 @@
+<?php
+
+// Authenticated User Routes
+use App\Http\Controllers\Vendor\WishlistController;
+use App\Http\Controllers\Customer\CartController;
+use App\Http\Controllers\Customer\OrderController;
+use App\Http\Controllers\Customer\ReviewController;
+use App\Http\Controllers\Customer\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+    Route::get('cart', [CartController::class, 'index'])->name('cart'); // View cart
+Route::group(['middleware' => ['auth']], function () {
+    // Cart Management
+    Route::post('cart/{product}', [CartController::class, 'store']); // Add to cart
+    Route::delete('cart/{cart}', [CartController::class, 'destroy']); // Remove from cart
+
+    // Wishlist Management
+    Route::get('wishlist', [WishlistController::class, 'index']); // View wishlist
+    Route::post('wishlist/{wishlist}', [WishlistController::class, 'store']); // Add to wishlist
+    Route::delete('wishlist/{wishlist}', [WishlistController::class, 'destroy']); // Remove from wishlist
+
+    // Orders
+    Route::get('orders', [OrderController::class, 'index'])->name('orders'); // List user orders
+    Route::get('orders/{order}', [OrderController::class, 'show']); // View order details
+    Route::post('orders', [OrderController::class, 'store']); // Place an order
+
+    // User Profile
+    Route::get('profile', [ProfileController::class, 'show']); // View user profile
+    Route::put('profile', [ProfileController::class, 'update']); // Update user profile
+
+    Route::post('products/{product}/reviews', [ReviewController::class, 'store']); // Submit a product review
+});
